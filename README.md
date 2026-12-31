@@ -22,6 +22,16 @@ Use the sidebar or the left and right arrow keys to change concepts. **Copy link
 | [Micro Interactions](https://erfanaref.github.io/ux-laws/#micro-interactions) | A brief confirmation beside a discount code tells shoppers the code is ready to paste. |
 | [Overlays](https://erfanaref.github.io/ux-laws/#overlays) | A gradient darkens the photo behind a caption so travelers can read trip details without losing sight of the landscape. |
 
+## Agent skill
+
+The [UX Laws skill](skills/ux-laws/SKILL.md) gives coding agents practical checks for all 11 concepts. This repository’s [AGENTS.md](AGENTS.md) points agents to it for UI work.
+
+To use it in another project, copy the `skills/ux-laws` folder into your agent’s skills directory. For agents that read project instructions, you can also link to `SKILL.md` from those instructions.
+
+Example prompt
+
+> Use the UX Laws skill to review our checkout form. Identify where shoppers could make a mistake, explain the impact, and suggest a fix for each issue.
+
 ## Run locally
 
 Use Node.js 24 and npm.

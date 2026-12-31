@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, Lightbulb, Link2, Menu, Moon,
-  Sun, X, Maximize2, Minimize2,
+  Sun, X, Maximize2, Minimize2, Bot, ExternalLink,
 } from 'lucide-react'
 import { concepts } from './concepts'
 import './style.css'
@@ -30,6 +30,10 @@ function Sidebar({ index, dark, toggleTheme, close }: {
         </a>)}
     </nav>
     <div className="sidebar-bottom">
+      <a href="https://github.com/erfanaref/ux-laws/blob/main/skills/ux-laws/SKILL.md"
+        target="_blank" rel="noopener noreferrer" aria-label="UX Laws agent skill on GitHub (opens in a new tab)">
+        <Bot size={18}/> Agent skill <ExternalLink size={15}/>
+      </a>
       <button role="switch" aria-checked={dark} onClick={toggleTheme}>
         {dark ? <Sun size={18}/> : <Moon size={18}/>} Dark mode <span className="switch"/>
       </button>
