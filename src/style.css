@@ -1,0 +1,167 @@
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, dialog { margin: 0 }
+body { font: 15px/1.55 Inter, sans-serif; -webkit-font-smoothing: antialiased }
+button, a, input { color: inherit; font: inherit }
+button, a { -webkit-tap-highlight-color: transparent; cursor: pointer; text-decoration: none }
+button { display: inline-flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none }
+button:disabled { cursor: default }
+:focus-visible { outline: 3px solid #729aff; outline-offset: 2px }
+svg { flex-shrink: 0; stroke-width: 1.8 }
+.app {
+  --bg: #fff;
+  --side: #f8f9fb;
+  --ink: #151925;
+  --text: #545e71;
+  --muted: #6a7485;
+  --border: #e1e5ec;
+  --grid: #dce1e9;
+  --blue: #2c59ed;
+  --tint: #e9efff;
+  --callout: #f3f7ff;
+  --line: #dce7ff;
+  --sidebar: 284px;
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100dvh;
+}
+.dark {
+  color-scheme: dark;
+  --bg: #11151d;
+  --side: #191f2a;
+  --ink: #f1f4fa;
+  --text: #c0c9d8;
+  --muted: #a6b1c4;
+  --border: #313947;
+  --grid: #303b4e;
+  --blue: #90b1ff;
+  --tint: #23355a;
+  --callout: #1a263f;
+  --line: #293d64;
+}
+aside, .drawer > div {
+  background: var(--side);
+  width: var(--sidebar);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+}
+aside { position: fixed; inset: 0 auto 0 0; border-right: 1px solid var(--border) }
+.brand { display: flex; align-items: center; gap: 11px; padding: 31px 14px 0; font-size: 24px; font-weight: 750; letter-spacing: -.055em }
+.brand img { width: 32px }
+.brand button { margin-left: auto }
+nav { margin: 42px -6px 12px; padding: 0 6px; overflow: auto }
+nav h2 { font-size: 12px; color: var(--muted); letter-spacing: .09em; text-transform: uppercase; padding-left: 15px; margin: 0 0 13px }
+nav a, .sidebar-bottom button { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border-radius: 9px; color: var(--text); font-size: 14px; font-weight: 500; letter-spacing: -.018em }
+nav a { margin-bottom: 4px }
+nav svg { color: var(--muted) }
+nav a:hover, .sidebar-bottom button:hover, .share:hover, .arrows button:hover:enabled, .expand:hover { background: var(--border); color: var(--ink) }
+nav a[aria-current] { color: var(--blue); background: var(--tint); font-weight: 625 }
+nav a[aria-current] svg { color: inherit; stroke-width: 2.1 }
+.sidebar-bottom { margin-top: auto; padding: 15px 0 21px; border-top: 1px solid var(--border) }
+.sidebar-bottom button { width: 100% }
+.switch { background: #bcc4d0; border-radius: 20px; padding: 3px; width: 34px; margin-left: auto }
+.switch::after { content: ''; display: block; background: white; border-radius: 50%; width: 14px; height: 14px; box-shadow: 0 1px 3px #0002; transition: transform .18s }
+.dark .switch { background: #315efb }
+.dark .switch::after { transform: translateX(14px) }
+main { margin-left: var(--sidebar); padding: 0 clamp(32px, 5vw, 84px) }
+header, article { max-width: 1110px; margin-inline: auto }
+header, .progress, .progress div, .arrows, footer, footer a { display: flex; align-items: center }
+header { height: 91px; gap: 18px }
+.progress { gap: 16px; font-size: 14px; color: var(--text); font-weight: 500; letter-spacing: -.01em }
+.progress b { font-weight: 650; color: var(--ink) }
+.progress div { gap: 4px }
+.progress i { width: 13px; height: 5px; border-radius: 2px; background: var(--border) }
+.progress i.filled { background: var(--blue) }
+.share { position: relative; margin-left: auto; gap: 8px; font-size: 14px; font-weight: 500; color: var(--text); padding: 8px; border-radius: 8px }
+.share [role=status]:not(:empty) { position: absolute; z-index: 2; top: 110%; right: 0; background: var(--ink); color: var(--bg); border-radius: 6px; padding: 5px 10px; width: max-content; max-width: 180px; font-size: 13px }
+.arrows { gap: 8px }
+.arrows::before { content: ''; height: 22px; width: 1px; background: var(--border); margin-right: 16px }
+.arrows button { width: 35px; height: 35px; border: 1px solid var(--border); border-radius: 9px; box-shadow: 0 1px 2px #1c233009 }
+.arrows button:disabled { opacity: .38 }
+article { padding-top: 15px }
+h1 { font-size: clamp(34px, 3.1vw, 46px); font-weight: 710; letter-spacing: -.05em; line-height: 1.16; text-wrap: balance }
+.intro { color: var(--text); margin: 13px 0 30px; max-width: 740px; font-size: 17px; letter-spacing: -.012em; line-height: 1.6; text-wrap: pretty }
+.comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+section { border: 1px solid var(--border); border-radius: 17px; overflow: hidden }
+.stage {
+  background: radial-gradient(var(--grid) .85px, transparent 1px) center / 15px 15px, var(--side);
+  display: grid; place-items: center;
+  height: 428px;
+  position: relative;
+  padding: 51px 16px 25px;
+  border-bottom: 1px solid var(--border);
+}
+.demo-mount { display: contents }
+.badge, .expand { position: absolute; top: 17px; height: 29px; display: flex; align-items: center }
+.badge { left: 18px; border-radius: 20px; font-size: 13px; font-weight: 620; gap: 7px; padding: 0 11px 0 8px; letter-spacing: -.01em }
+.badge svg { border-radius: 50%; padding: 2.5px; stroke: #fff; stroke-width: 3.5 }
+.bad .badge { color: #bc2e38; background: #ffe7e8 }
+.bad .badge svg { background: #e4434e }
+.good .badge { color: #087949; background: #dcf7e9 }
+.good .badge svg { background: #0ba568 }
+.expand { right: 14px; width: 30px; border-radius: 6px; color: var(--muted) }
+.explanation { padding: 21px 24px 24px }
+h2 { font-size: 17px; font-weight: 670; line-height: 1.4; letter-spacing: -.025em }
+.explanation p, .takeaway p { margin-top: 6px; color: var(--text); line-height: 1.6; font-size: 14.5px; letter-spacing: -.005em }
+.takeaway { margin-top: 24px; display: flex; align-items: flex-start; background: var(--callout); border: 1px solid var(--line); border-radius: 14px; padding: 20px 23px; gap: 13px; color: var(--blue) }
+.takeaway h2 { font-size: 16px }
+.takeaway p { margin-top: 4px }
+footer { padding: 26px 0 36px; font-size: 14px; font-weight: 550 }
+footer a { gap: 8px; color: var(--text) }
+footer a:last-child { margin-left: auto; color: var(--blue) }
+footer a:hover { text-decoration: underline }
+.menu-trigger { display: none }
+dialog { margin: auto; padding: 0; border: none; color: inherit; background: var(--bg); max-width: 100%; max-height: 100dvh }
+dialog::backdrop { background: #0e162b88 }
+body:has(dialog[open]) { overflow: hidden }
+.drawer { margin: 0 }
+section dialog { width: min(680px, 96vw); border-radius: 18px }
+dialog .stage { height: 550px; border: 0 }
+@media (min-width: 460px) {
+  dialog .sample { transform: scale(1.3) }
+}
+@media (max-height: 820px) {
+  header { height: 76px }
+  article { padding-top: 8px }
+  .intro { margin: 10px 0 22px }
+  .brand { padding-top: 21px }
+  nav { margin-top: 29px }
+  nav a { padding-block: 10px }
+  .stage { height: 404px }
+}
+@media (max-width: 1160px) {
+  .app { --sidebar: 256px }
+  aside, .drawer > div { padding-inline: 10px }
+  main { padding-inline: 30px }
+  .comparison { gap: 16px }
+  nav a { padding-inline: 10px; gap: 10px; font-size: 13.5px }
+  .explanation { padding: 18px }
+}
+@media (max-width: 980px) {
+  aside { display: none }
+  main { margin: 0 }
+  .menu-trigger { display: flex; width: 36px; height: 40px; margin-left: -6px }
+}
+@media (max-width: 730px) {
+  main { padding: 0 18px }
+  .comparison { grid-template-columns: minmax(0, 1fr); gap: 22px }
+  .progress div, .share span:first-of-type, .arrows::before { display: none }
+  .share { width: 36px; height: 40px }
+  .share svg { width: 19px; height: 19px }
+  header { height: 70px; gap: 9px }
+  article { padding-top: 14px }
+  h1 { font-size: 33px }
+  .intro { font-size: 16px; margin: 12px 0 24px }
+  .stage { height: 416px; padding-inline: 12px }
+  .takeaway { padding: 17px; gap: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

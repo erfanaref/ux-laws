@@ -1,0 +1,142 @@
+/* Keep the examples' design choices independent of the guide's theme. */
+.sample {
+  color-scheme: light;
+  position: relative;
+  width: min(100%, 296px);
+  color: #171d29;
+  background: white;
+  box-shadow: 0 3px 6px #15274408, 0 9px 24px #15274410, 0 0 0 1px #1527440a;
+  border-radius: 16px;
+  font-size: 14px;
+  letter-spacing: -.012em;
+  padding: 22px;
+  line-height: 1.45;
+}
+.sample strong { display: block; font-size: 18px; line-height: 1.3; letter-spacing: -.035em; font-weight: 680 }
+.sample p { color: #5a6375; margin-top: 6px }
+.row { display: flex; align-items: center; justify-content: space-between }
+.sample button { transition: background .15s, color .15s, transform .15s }
+.sample input { display: block; margin-top: 4px; width: 100%; font-size: 13px; background: white; border: 1px solid #ced5e0; border-radius: 6px; padding: 8px 10px; font-weight: 400 }
+.sample label { display: block; font-size: 12px; font-weight: 550 }
+.shop { padding: 0; overflow: hidden; width: min(100%, 278px) }
+.shoe { height: 142px; background: #f0f2f5; display: grid; place-items: center }
+.shoe img { width: 79%; margin-top: 9px; mix-blend-mode: darken }
+.shoe button { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50% }
+.good .shoe button { background: white; box-shadow: 0 1px 4px #1e293b12 }
+.shoe button[aria-pressed=true], .good .shoe button:hover { color: #e0354d }
+.product { padding: 16px 18px 18px }
+.shop b { font-size: 16px; font-weight: 630; letter-spacing: -.025em }
+.size-label { margin: 15px 0 7px; font-size: 12px; font-weight: 560 }
+.sizes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px }
+.sizes button { border-radius: 7px; font-weight: 510; height: 35px; font-size: 13px }
+.good .sizes button { border: 1px solid #d8dce4 }
+.good .sizes button:hover:enabled { border-color: #315efb; background: #f2f6ff }
+.good .sizes button[aria-pressed=true] { border-color: #315efb; box-shadow: inset 0 0 0 .5px #315efb; background: #edf2ff; color: #2351ea; font-weight: 620 }
+.good .sizes button:disabled { background: #f6f7f9; border-color: #eceef2; color: #9ea6b3; text-decoration: line-through; cursor: not-allowed }
+.bag { width: 100%; border-radius: 8px; gap: 8px; height: 40px; margin-top: 16px; font-weight: 590; font-size: 13px }
+.good .bag, .newsletter button, .actions button { background: #315efb; color: white }
+.good .bag:hover, .newsletter button:hover:enabled, .actions button:hover:enabled { background: #1c46d8 }
+.good .bag:active, .newsletter button:active:enabled, .actions button:active { transform: scale(.97) }
+.bad .sizes button, .bad .bag { font-weight: 450; color: #485063; cursor: default }
+.bad .bag { background: #f1f2f4 }
+.bad .shoe button { color: #656d7a }
+
+.ticket span, .destination span, .orders .row span + span { display: flex; align-items: center; gap: 6px }
+.ticket .row { font-size: 12px; color: #596478 }
+.ticket .row strong { font-size: 24px; color: #162039 }
+.stops { padding-block: 24px; margin: 13px 0 18px; border-block: 1px dashed #d9dfe9 }
+.stops > div { display: flex; align-items: center; position: relative; gap: 10px }
+.stops > div + div { margin-top: 20px }
+.good .stops span { margin-left: auto; color: #51607b }
+.good .stops > div::before { content: ''; width: 9px; height: 9px; border: 2px solid #315efb; border-radius: 50% }
+.good .stops > div:first-child::after { content: ''; position: absolute; height: calc(100% + 7px); width: 1px; background: #315efb; left: 6px; top: calc(50% + 6px) }
+.bad .ticket :is(strong, .row) { font: inherit; letter-spacing: inherit; color: inherit }
+.bad .ticket .row { justify-content: flex-start; gap: 10px }
+.bad .stops { border: 0; padding: 0 }
+.bad .stops > div + div { margin-top: 12px }
+
+.fields { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px 12px; margin-top: 20px }
+.fields label { min-width: 0 }
+.fields label:nth-child(-n+2) { grid-column: 1 / -1 }
+.bad .fields { margin-top: 5px; gap: 4px }
+.bad .fields input { margin-top: 17px }
+.bad .fields label:nth-child(2) { width: 85%; margin-left: 14px }
+.bad .fields label:last-child { padding-top: 14px }
+.bad .fields label:last-child input { margin-top: 3px }
+
+.article { padding: 0; overflow: hidden }
+.article img { width: 100%; height: 107px; object-fit: cover; display: block }
+.article > div { padding: 16px 20px 20px }
+.article small { color: #3154cc; font-weight: 600 }
+.article strong { font-size: 27px; margin: 6px 0 10px; line-height: 1.12; letter-spacing: -.028em; text-wrap: balance }
+.article p { line-height: 1.55 }
+.bad .article strong { line-height: 1.7; letter-spacing: .06em; font-size: 22px; font-weight: 420 }
+.bad .article p { line-height: 1.03; font-size: 13px }
+
+.orders strong, .files strong, .projects strong { margin-bottom: 17px }
+.orders .row { border-top: 1px solid #e5e8ec; padding: 14px 0; font-weight: 510 }
+.orders .row span + span { font-weight: 580; padding: 5px 10px; font-size: 12px; border-radius: 16px }
+.good .Paid, .bad .Failed { background: #dbf7eb; color: #006b4c }
+.good .Pending { background: #fff3cf; color: #865105 }
+.bad .Pending { background: #ede6ff; color: #6e28aa }
+.good .Failed, .bad .Paid { background: #ffe5e5; color: #af2029 }
+
+.files { background: #131821; color: #f2f5fa }
+.files > div { background: #242c3b; padding: 14px 9px 10px; border-radius: 12px }
+.files small { color: #b1bcd1; display: block; padding: 0 10px 8px }
+.files button { display: flex; width: 100%; justify-content: flex-start; gap: 10px; padding: 10px; border-radius: 6px }
+.files button svg + svg { margin-left: auto }
+.files button:hover { background: #303947 }
+.files button[aria-pressed=true] { color: #c0d5ff; background: #354970 }
+.bad .files, .bad .files > div { background: black; color: white }
+.bad .files > div { box-shadow: 0 4px 16px #000 }
+.bad .files button[aria-pressed=true] { color: white; background: blue }
+
+.projects { min-height: 278px }
+.projects .row { border-top: 1px solid #e9ecf0; height: 50px }
+.projects button { padding: 6px 9px; border-radius: 6px }
+.projects button:hover, .projects button[aria-expanded=true], .coupon button:hover { background: #eef1f7 }
+.popup { position: absolute; top: 104px; right: 22px; background: white; border-radius: 10px; padding: 6px; box-shadow: 0 3px 8px #15274412, 0 9px 26px #1527441a, 0 0 0 1px #1527440a }
+.popup button { display: flex; width: 100%; justify-content: flex-start; font-size: 13px; padding: 8px 12px }
+.bad .popup { box-shadow: -14px 12px 4px #000c }
+
+.actions label { margin: 20px 0 }
+.actions > div { display: flex; justify-content: flex-end; gap: 8px }
+.actions button { padding: 10px 20px; border-radius: 8px; gap: 6px; font-size: 13px; font-weight: 550 }
+.good .actions button:first-child { background: none; color: #444e60 }
+.good .actions button:first-child:hover { background: #f0f3fa }
+.actions button:disabled { opacity: .5 }
+.actions small { display: block; text-align: right; height: 16px; margin-top: 9px }
+.bad .actions button { padding: 4px; gap: 2px }
+.newsletter > svg { color: #315efb; margin-bottom: 10px }
+.newsletter input { margin-top: 20px }
+.newsletter button { width: 100%; height: 39px; gap: 6px; margin-top: 14px; border-radius: 8px; font-weight: 550 }
+.newsletter button:disabled { background: #e6ebf6; color: #45526e }
+.newsletter input[aria-invalid=true] { border-color: #c81f36 }
+.newsletter span span { display: flex; gap: 4px; align-items: center; font-size: 12px; margin-top: 5px }
+.warning { color: #955600 }
+.invalid { color: #c81f36 }
+.newsletter .lucide-loader-circle { animation: spin .9s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+.bad .newsletter button:is(:hover,:active) { background: #315efb; transform: none }
+
+.coupon strong { font-size: 28px }
+.coupon .row { border: 1px dashed #90a6ce; background: #f3f7ff; border-radius: 8px; padding: 6px 8px 6px 16px; margin-top: 20px }
+.coupon b { letter-spacing: .08em }
+.coupon button { height: 34px; width: 34px; border-radius: 6px }
+.coupon [role=status] { position: absolute; right: 0; top: calc(100% + 10px) }
+.coupon [role=status] span { background: #182133; color: #fff; border-radius: 8px; font-size: 13px; padding: 6px 10px; display: block; animation: confirm .2s ease-out }
+@keyframes confirm { from { opacity: 0; transform: translateY(7px) } }
+
+.destination { padding: 0; overflow: hidden; color: white }
+.destination img { height: 311px; width: 100%; display: block; object-fit: cover }
+.destination > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: end; padding: 22px; gap: 6px }
+.destination strong { font-size: 28px }
+.good .destination > div { background: linear-gradient(transparent 30%, #031530bf 72%, #031530e8) }
+@media (max-width: 380px) {
+  .sample:not(.shop, .article, .destination) { padding: 16px }
+  .actions button { padding-inline: 12px }
+  .stops strong { font-size: 16px }
+  .shop .shoe { height: 128px }
+  .bad .article strong { font-size: 19px }
+}
